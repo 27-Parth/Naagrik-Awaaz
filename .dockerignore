@@ -1,0 +1,10 @@
+*
+!server.js
+!asr.js
+!tts.js
+!package.json
+!get-models.sh
+!web
+web/node_modules
+web/dist
+!nagrik-awaaz-voices.zip

@@ -1,0 +1,17 @@
+services:
+  nagrik-awaaz:
+    build:
+      context: .
+      args:
+        ASR: "on"   # set to "off" for a small image without the speech server
+    image: nagrik-awaaz
+    ports:
+      - "8080:8080"
+    volumes:
+      - complaints:/data
+    environment:
+      ASR_THREADS: "2"
+    mem_limit: 2500m   # about 1 GB for speech recognition, 0.6 to 1.2 GB for the three voices
+    restart: unless-stopped
+volumes:
+  complaints:
